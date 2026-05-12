@@ -2,7 +2,10 @@ chrome.action.onClicked.addListener(async (tab) => {
   // 현재 탭에서 텍스트 추출 함수 실행
   const [{ result }] = await chrome.scripting.executeScript({
     target: { tabId: tab.id },
-    func: () => window.getSelection().toString(),
+    func: () => {
+		const selection = window.getSelection().toString();
+		return selection.replace(/^\s+|\s+$/g, '');
+	},
   });
 
   if (result && result.trim().length > 0) {
